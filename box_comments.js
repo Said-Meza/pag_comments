@@ -1,28 +1,55 @@
 
-const d=document,
-    c=console.log
+const d = document,
+    c = console.log
+    let coment = [];
+    const comentarios={
+        
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+    const data = localStorage.getItem("chat");
+
+    if(data){
+        comentariosrecuperados = JSON.parse(data);
+
+        comentariosrecuperados.forEach(c => {
+            const nuevo = crearComentario(c.text, c.fecha);
+            document.querySelector(".comment").appendChild(nuevo);
+        });
+    }
+
+});
 
 
-d.addEventListener("click", (e)=>{
-     e.preventDefault();
+d.addEventListener("click", (e) => {
+    e.preventDefault();
 
-     if(e.target.matches(".icon")){
-       const text=d.querySelector(".input_comment").value
+    if (e.target.matches(".icon")) {
+        const text = d.querySelector(".input_comment").value
 
-       if(text === ""){
+        if (text === "") {
             alert("ingresa un comentario")
-       }else{
-         const nuevo = crearComentario(text);
-        document.querySelector(".comment").appendChild(nuevo);
-         d.querySelector(".input_comment").value=""
-       }
-      
-      
+        } else {
+            const ahora = new Date();
+            const nuevo = crearComentario(text, ahora.toLocaleString())
+            document.querySelector(".comment").appendChild(nuevo);
+            d.querySelector(".input_comment").value = "";
+            comentarios.text=text
+            comentarios.fecha=ahora.toLocaleString()
 
-     }
+            coment.push(comentarios)
 
-      if(e.target.matches(".icon_delete")){
-           e.preventDefault();
+            localStorage.setItem("chat", JSON.stringify(coment));
+
+        }
+
+
+
+    }
+
+    if (e.target.matches(".icon_delete")) {
+        e.preventDefault();
 
         const comentario = e.target.closest(".comentario_box");
 
@@ -31,7 +58,7 @@ d.addEventListener("click", (e)=>{
         }
 
 
-     }
+    }
 
 
 
@@ -39,18 +66,25 @@ d.addEventListener("click", (e)=>{
 })
 
 
-function crearComentario(texto){
+function crearComentario(texto, hora) {
 
     const d = document;
 
     // Crear contenedor
     const $box = d.createElement("div");
     $box.classList.add("comentario_box");
+    // Crear contenedor text
+    const $boxt = d.createElement("div");
+    $boxt.classList.add("box_text");
 
     // Crear párrafo
     const $p = d.createElement("p");
     $p.classList.add("text_comentario");
     $p.textContent = texto;
+    // Crear párrafo hora
+    const $pc = d.createElement("p");
+    $pc.classList.add("text_hour");
+    $pc.textContent = hora;
 
     // Crear enlace
     const $a = d.createElement("a");
@@ -64,7 +98,9 @@ function crearComentario(texto){
 
     // Armar estructura
     $a.appendChild($img);
-    $box.appendChild($p);
+    $boxt.appendChild($p);
+    $boxt.appendChild($pc);
+    $box.appendChild($boxt);
     $box.appendChild($a);
 
     return $box; // devuelve el elemento listo

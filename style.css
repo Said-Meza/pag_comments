@@ -110,7 +110,11 @@ main{
     background-color: #a6adfb;
     color: #044581;
     border-radius: 1rem;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+.text_hour{
+    font-size: .6rem;
 }
